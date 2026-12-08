@@ -1,0 +1,15 @@
+name: Ephemeral check
+on:
+  pull_request:
+jobs:
+  check:
+    runs-on: [self-hosted, linux]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show starting workspace
+        run: |
+          echo "files_before:"
+          ls -la
+          if test ! -e marker-from-previous-job; then echo "EMPTY_WORKSPACE_OK"; fi
+      - name: Leave a marker
+        run: echo "ran on ephemeral runner" > marker-from-previous-job && ls -la
