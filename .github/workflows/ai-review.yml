@@ -1,0 +1,17 @@
+name: OpenReview
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  pull-requests: write
+  issues: write
+  contents: read
+jobs:
+  review:
+    runs-on: [self-hosted, linux]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: sankara-sabapathy/openreview@v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          dry-run: "true"
